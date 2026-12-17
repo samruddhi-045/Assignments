@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "Product Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "productId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"USB-C Cable\",\n  \"price\": 12.50,\n  \"category\": \"Electronics\",\n  \"quantity\": 25\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Product created', function () { pm.response.to.have.status(201); });",
+            "if (pm.response.code === 201) pm.collectionVariables.set('productId', pm.response.json().id);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "List Products by Price",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?page=0&size=5&sort=price,desc" }
+    },
+    {
+      "name": "Search by Category",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products?category=Electronics&page=0&size=5&sort=price,asc" }
+    },
+    {
+      "name": "Get Product",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/products/{{productId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"USB-C Cable\",\n  \"price\": 14.75,\n  \"category\": \"Electronics\",\n  \"quantity\": 30\n}"
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" }
+    },
+    {
+      "name": "Get Deleted Product",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": ["pm.test('Product no longer exists', function () { pm.response.to.have.status(404); });"]
+        }
+      }]
+    }
+  ]
+}
