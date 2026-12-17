@@ -1,0 +1,27 @@
+# Local credentials and environment files
+.env
+.env.*
+*.env
+application-local.*
+application-secrets.*
+secrets/
+credentials/
+db-password*
+jwt-secret*
+*.key
+*.pem
+*.p12
+*.jks
+
+# IDE files and build output
+.idea/
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.iml
+target/
+build/
+out/
+*.class
