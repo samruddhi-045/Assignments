@@ -18,7 +18,7 @@ A REST API for managing products using Java 17, Spring Boot, Maven, Spring Data 
    java -jar target/product-management-system-1.0.0.jar
    ```
 
-The API runs at `http://localhost:8080`.
+Open `http://localhost:8080` in a browser to use the Product Management frontend. You can add, edit and delete product records, search by category, sort results, and navigate pages.
 
 ## API endpoints
 
