@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>Student<br>Management</span>
+        </a>
+        <nav aria-label="Management">
+            <button class="nav-item active" data-view="students" aria-pressed="true">Students</button>
+            <button class="nav-item" data-view="departments" aria-pressed="false">Departments</button>
+        </nav>
+        <div class="sidebar-footer">Student Management System</div>
+    </aside>
+
+    <main>
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Student management</p>
+                <h1 id="page-title">Students</h1>
+            </div>
+            <button class="primary" id="add-record">+ Add student</button>
+        </header>
+
+        <section class="summary" aria-label="Record totals">
+            <button class="summary-card selected" data-view="students" aria-pressed="true">
+                <span>Total students</span>
+                <strong id="student-count">&mdash;</strong>
+            </button>
+            <button class="summary-card" data-view="departments" aria-pressed="false">
+                <span>Total departments</span>
+                <strong id="department-count">&mdash;</strong>
+            </button>
+        </section>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel" aria-labelledby="table-title">
+            <div class="panel-header">
+                <h2 id="table-title">Student records</h2>
+                <div class="filters">
+                    <label for="sort-field">Sort by</label>
+                    <select id="sort-field"></select>
+                    <label class="sr-only" for="sort-direction">Sort direction</label>
+                    <select id="sort-direction">
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                    <button class="secondary" id="refresh" type="button">Refresh</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+            <p id="list-state" class="list-state" aria-live="polite">Loading students…</p>
+            <footer class="pagination">
+                <span id="page-info">0 records</span>
+                <div class="page-controls">
+                    <button class="secondary" id="previous" disabled>Previous</button>
+                    <button class="secondary" id="next" disabled>Next</button>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="editor-form">
+            <header class="dialog-header">
+                <h2 id="editor-title">Add student</h2>
+                <button class="icon-button" type="button" id="close-editor" aria-label="Close">&times;</button>
+            </header>
+            <div id="form-fields" class="form-fields"></div>
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+            <footer class="dialog-footer">
+                <button class="secondary" type="button" id="cancel-editor">Cancel</button>
+                <button class="primary" type="submit" id="save-record">Save</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <template id="students-fields">
+        <div class="field-grid">
+            <label>First name<input name="firstName" required minlength="2" maxlength="50" autocomplete="given-name"></label>
+            <label>Last name<input name="lastName" required minlength="2" maxlength="50" autocomplete="family-name"></label>
+        </div>
+        <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Age<input type="number" name="age" required min="16" step="1"></label>
+        <label>Department<select name="department"><option value="">No department</option></select></label>
+    </template>
+
+    <template id="departments-fields">
+        <label>Department name<input name="name" required minlength="2" maxlength="100"></label>
+        <label>Description<textarea name="description" rows="4" maxlength="255"></textarea></label>
+    </template>
+</body>
+</html>

@@ -16,7 +16,7 @@ cd Student-Management-System
 mvn clean install
 mvn spring-boot:run
 ```
-The application will start on `http://localhost:8080`.
+Open `http://localhost:8080` in a browser to use the management frontend. Use the Students and Departments views to add, edit, delete, sort, and page through records.
 
 ## API Endpoints
 
