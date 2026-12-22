@@ -18,7 +18,7 @@ A REST API for managing employees using Java 17, Spring Boot, Maven, Spring Data
    java -jar target/employee-management-system-1.0.0.jar
    ```
 
-The API runs at `http://localhost:8080`.
+Open `http://localhost:8080` in a browser to use the management frontend. You can add, edit, delete and search employee records, including departments and salaries.
 
 ## API endpoints
 

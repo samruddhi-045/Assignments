@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">E</span> Employee Management</a>
+        <span class="topbar-label">Employee directory</span>
+    </header>
+    <main>
+        <header class="page-header">
+            <div>
+                <h1>Employees</h1>
+                <p>Manage employee records, departments and salaries.</p>
+            </div>
+            <button class="primary" id="add-employee">+ Add employee</button>
+        </header>
+
+        <section class="summary" aria-label="Directory summary">
+            <div class="summary-card"><span>Total employees</span><strong id="employee-count">&mdash;</strong></div>
+            <div class="summary-card"><span>Departments</span><strong id="department-count">&mdash;</strong></div>
+        </section>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section class="panel" aria-labelledby="table-title">
+            <div class="panel-header">
+                <div>
+                    <h2 id="table-title">Employee records</h2>
+                    <p id="record-count" class="record-count">0 employees</p>
+                </div>
+                <div class="filters">
+                    <label for="search" class="sr-only">Search employees</label>
+                    <input id="search" type="search" placeholder="Search name, email or department">
+                    <button type="button" class="secondary" id="refresh">Refresh</button>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Department</th><th scope="col" class="salary">Salary</th><th scope="col" class="actions">Actions</th></tr></thead>
+                    <tbody id="employee-rows"></tbody>
+                </table>
+            </div>
+            <p id="list-state" class="list-state" aria-live="polite">Loading employees…</p>
+        </section>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="employee-form">
+            <header class="dialog-header">
+                <h2 id="editor-title">Add employee</h2>
+                <button type="button" class="icon-button" id="close-editor" aria-label="Close">&times;</button>
+            </header>
+            <div class="form-fields">
+                <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+                <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+                <label>Department<input name="department" required maxlength="100"></label>
+                <label>Salary<input name="salary" type="number" required min="0" max="9999999999.99" step="0.01"></label>
+            </div>
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+            <footer class="dialog-footer">
+                <button type="button" class="secondary" id="cancel-editor">Cancel</button>
+                <button type="submit" class="primary" id="save-employee">Save</button>
+            </footer>
+        </form>
+    </dialog>
+</body>
+</html>
