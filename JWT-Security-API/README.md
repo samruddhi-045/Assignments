@@ -19,7 +19,7 @@ A Spring Boot REST API for registration, BCrypt password hashing, JWT login, and
    java -jar target/jwt-security-api-1.0.0.jar
    ```
 
-The API runs at `http://localhost:8080`.
+Open `http://localhost:8080` in a browser to register, sign in, and check the public, user, and admin endpoints. The frontend keeps the access token in page memory and clears it when you refresh or sign out. To test an ADMIN account, follow the MySQL promotion steps below and sign in again.
 
 ## API endpoints
 

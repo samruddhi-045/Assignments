@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JWT Security API</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <aside class="access-panel">
+        <div class="brand">JWT Security API</div>
+        <div class="access-content">
+            <h1>Access control</h1>
+            <p>Register an account, sign in, and see which endpoints your role can access.</p>
+            <dl class="access-rules">
+                <div><dt>Public</dt><dd>Available without authentication</dd></div>
+                <div><dt>User</dt><dd>Requires a valid JWT</dd></div>
+                <div><dt>Administrator</dt><dd>Requires the ADMIN role</dd></div>
+            </dl>
+        </div>
+        <div class="public-check">
+            <button class="outline" type="button" id="check-public">Check public endpoint</button>
+            <p id="public-result" class="public-result" role="status" aria-live="polite" hidden></p>
+        </div>
+    </aside>
+
+    <main>
+        <section id="auth-panel" class="auth-panel" aria-labelledby="auth-title">
+            <div class="tabs" aria-label="Authentication">
+                <button type="button" data-mode="login" aria-pressed="true" class="active">Sign in</button>
+                <button type="button" data-mode="register" aria-pressed="false">Register</button>
+            </div>
+            <h2 id="auth-title">Sign in</h2>
+            <p id="auth-description" class="description">Use your username and password to start a session.</p>
+            <div id="auth-status" class="feedback" role="status" aria-live="polite" hidden></div>
+
+            <form id="login-form">
+                <label>Username<input name="username" required maxlength="50" autocomplete="username"></label>
+                <label>Password<input type="password" name="password" required maxlength="72" autocomplete="current-password"></label>
+                <button class="primary" type="submit">Sign in</button>
+            </form>
+
+            <form id="register-form" hidden>
+                <label>Username<input name="username" required pattern="[A-Za-z0-9._\-]{3,50}" minlength="3" maxlength="50" autocomplete="username"></label>
+                <label>Email<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+                <label>Password<input type="password" name="password" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="password-hint"></label>
+                <p id="password-hint" class="hint">At least 8 characters and at most 72 UTF-8 bytes.</p>
+                <button class="primary" type="submit">Create account</button>
+            </form>
+        </section>
+
+        <section id="session-panel" class="session-panel" aria-labelledby="session-title" hidden>
+            <div class="session-header">
+                <div>
+                    <p class="session-label">Authenticated session</p>
+                    <h2 id="session-title"></h2>
+                </div>
+                <button id="sign-out" class="secondary" type="button">Sign out</button>
+            </div>
+            <dl class="session-info">
+                <div><dt>Role</dt><dd id="session-role"></dd></div>
+                <div><dt>Token expires in</dt><dd id="session-expiry"></dd></div>
+            </dl>
+            <p class="hint">The access token stays in this page's memory. Refreshing or signing out clears it from the page.</p>
+            <h3 class="section-title">Endpoint access</h3>
+            <div class="endpoint">
+                <div><h4>User endpoint</h4><code>GET /api/user</code></div>
+                <button class="secondary" id="check-user" type="button">Check user access</button>
+                <p class="endpoint-result" id="user-result" role="status" aria-live="polite" hidden></p>
+            </div>
+            <div class="endpoint">
+                <div><h4>Admin endpoint</h4><code>GET /api/admin</code><p id="admin-hint" class="hint"></p></div>
+                <button class="secondary" id="check-admin" type="button">Check admin access</button>
+                <p class="endpoint-result" id="admin-result" role="status" aria-live="polite" hidden></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
