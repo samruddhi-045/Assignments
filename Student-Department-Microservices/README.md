@@ -36,6 +36,8 @@ Three independently runnable Spring Boot applications using Java 17, Maven, Spri
 
 4. Open the Eureka dashboard at `http://localhost:8761`. Wait until `DEPARTMENT-SERVICE` and `STUDENT-SERVICE` are listed as `UP`. Allow time for Student Service to refresh its registry before calling the combined endpoint.
 
+5. Open `http://localhost:8081` in a browser to use the management frontend. It shows the Student and Department API connectivity, links to the Eureka dashboard, and provides CRUD forms and linked student details. Department Service allows cross-origin requests from the local Student Service frontend on port 8081.
+
 ## API endpoints
 
 | Method | Student Service on 8081 | Department Service on 8082 | Success |

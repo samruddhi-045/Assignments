@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student &amp; Department Microservices</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+    <header class="page-banner">
+        <div class="banner-inner">
+            <div>
+                <h1>Student &amp; Department<br class="desktop-break"> Microservices</h1>
+                <p>Manage records across two services and retrieve linked department details.</p>
+            </div>
+            <button id="refresh" class="banner-button" type="button">Refresh services</button>
+        </div>
+    </header>
+    <main>
+        <section class="services" aria-label="Service connectivity">
+            <article class="service-card">
+                <div class="service-top"><h2>Student Service</h2><span class="port">8081</span></div>
+                <p id="student-service-status" class="service-status" data-status="checking" role="status">Checking…</p>
+            </article>
+            <article class="service-card">
+                <div class="service-top"><h2>Department Service</h2><span class="port">8082</span></div>
+                <p id="department-service-status" class="service-status" data-status="checking" role="status">Checking…</p>
+            </article>
+            <article class="service-card registry">
+                <div class="service-top"><h2>Eureka Server</h2><span class="port">8761</span></div>
+                <a id="eureka-link" href="http://localhost:8761" target="_blank" rel="noopener">Open registry dashboard ↗</a>
+            </article>
+        </section>
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <div class="management-grid">
+            <section class="management-panel" aria-labelledby="students-title">
+                <div class="panel-header">
+                    <div><h2 id="students-title">Students</h2><p id="students-count">Loading…</p></div>
+                    <button class="primary" id="add-student" type="button">+ Add student</button>
+                </div>
+                <div id="students-list" class="records"></div>
+                <p id="students-state" class="empty-state" aria-live="polite">Loading students…</p>
+            </section>
+
+            <section class="management-panel" aria-labelledby="departments-title">
+                <div class="panel-header">
+                    <div><h2 id="departments-title">Departments</h2><p id="departments-count">Loading…</p></div>
+                    <button class="primary" id="add-department" type="button">+ Add department</button>
+                </div>
+                <div id="departments-list" class="records"></div>
+                <p id="departments-state" class="empty-state" aria-live="polite">Loading departments…</p>
+            </section>
+        </div>
+    </main>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+        <form id="record-form">
+            <header class="dialog-header">
+                <h2 id="editor-title">Add record</h2>
+                <button type="button" id="close-editor" class="icon-button" aria-label="Close">&times;</button>
+            </header>
+            <div id="form-fields" class="form-fields"></div>
+            <div id="form-error" class="form-error" role="alert" hidden></div>
+            <footer class="dialog-footer">
+                <button class="secondary" id="cancel-editor" type="button">Cancel</button>
+                <button class="primary" id="save-record" type="submit">Save</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="details-dialog" aria-labelledby="details-title">
+        <header class="dialog-header">
+            <h2 id="details-title">Student details</h2>
+            <button type="button" id="close-details" class="icon-button" aria-label="Close">&times;</button>
+        </header>
+        <div class="details-body" id="details-body" aria-live="polite"></div>
+        <footer class="dialog-footer"><button class="secondary" id="done-details" type="button">Done</button></footer>
+    </dialog>
+
+    <template id="students-fields">
+        <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>Department ID<input name="departmentId" type="number" min="1" max="9007199254740991" step="1" required list="department-options" aria-describedby="department-hint"></label>
+        <datalist id="department-options"></datalist>
+        <p id="department-hint" class="field-hint">Use the department ID shown in the Departments panel.</p>
+    </template>
+    <template id="departments-fields">
+        <label>Name<input name="name" required maxlength="100"></label>
+        <label>Description<textarea name="description" rows="4" maxlength="255"></textarea></label>
+    </template>
+</body>
+</html>
